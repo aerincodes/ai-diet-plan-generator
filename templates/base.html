@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}AI Diet Plan Generator{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a class="logo" href="{{ url_for('index') }}">🥗 AI Diet Plan Generator</a>
+      <nav class="nav">
+        <a href="{{ url_for('index') }}#plan-form">New plan</a>
+        <a href="{{ url_for('history') }}">My plans</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for m in messages %}<div class="notice">{{ m }}</div>{% endfor %}
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container">
+      This tool gives general guidance and is not medical advice.
+      Please consult a doctor or registered dietitian for medical conditions.
+      <br>Built by <a href="https://github.com/aerincodes" target="_blank" rel="noopener">Aryan Harpal</a>
+      · <a href="https://github.com/aerincodes/ai-diet-plan-generator" target="_blank" rel="noopener">Source on GitHub</a>
+    </div>
+  </footer>
+
+  <div class="loading-overlay" id="loading" role="status" aria-live="polite" hidden>
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <p class="loading-title">Creating your diet plan…</p>
+      <p class="loading-sub">Calculating your calories and planning 7 days of meals. This can take up to 15 seconds.</p>
+    </div>
+  </div>
+  <script src="{{ url_for('static', filename='js/loading.js') }}"></script>
+</body>
+</html>

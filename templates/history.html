@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}My plans – AI Diet Plan Generator{% endblock %}
+{% block content %}
+<h1 class="page-title">My recent plans</h1>
+{% if records %}
+<div class="history-list">
+  {% for r in records %}
+  <a class="history-item" href="{{ url_for('results', plan_id=r.id) }}">
+    <div>
+      <strong>{{ r.user.name }}</strong> · {{ GOALS[r.user.goal] }} · {{ DIETS[r.user.diet_type] }}
+      <div class="muted">{{ r.created_at }} · {{ r.targets.calories }} kcal/day</div>
+    </div>
+    <span class="arrow">View →</span>
+  </a>
+  {% endfor %}
+</div>
+<p class="muted small">Your last {{ config.HISTORY_LIMIT }} plans are kept for this browser.</p>
+{% else %}
+<div class="card empty">
+  <p>You haven't created any plans yet.</p>
+  <a class="btn btn-primary" href="{{ url_for('index') }}#plan-form">Create my first plan</a>
+</div>
+{% endif %}
+{% endblock %}
