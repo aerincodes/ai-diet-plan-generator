@@ -17,6 +17,13 @@ Daily targets use the Mifflin-St Jeor BMR formula × activity factor, adjusted f
 (−500 kcal weight loss, +400 weight gain, +300 muscle gain). Protein is set per kg of body weight,
 fat is 25 % of calories and carbs make up the rest.
 
+## Screenshots
+| Enter your details | Your targets |
+|---|---|
+| ![Form](docs/screenshots/1-home-form.png) | ![Summary](docs/screenshots/2-plan-summary.png) |
+| **7-day meal plan** | **Works on mobile** |
+| ![Meals](docs/screenshots/3-weekly-meals.png) | ![Mobile](docs/screenshots/4-mobile.png) |
+
 ## Features
 - Input form with validation and clear error messages
 - BMI, BMR, TDEE and daily calorie/macro targets
